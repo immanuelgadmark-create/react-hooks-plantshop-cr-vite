@@ -1,44 +1,13 @@
-import React, { useState } from "react";
+import React from "react";
 
-function NewPlantForm({ onAddPlant }) {
-  const [name, setName] = useState("");
-  const [image, setImage] = useState("");
-  const [price, setPrice] = useState("");
-
-  function handleSubmit(e) {
-    e.preventDefault();
-    onAddPlant({ name, image, price });
-    setName("");
-    setImage("");
-    setPrice("");
-  }
-
+function NewPlantForm() {
   return (
     <div className="new-plant-form">
       <h2>New Plant</h2>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          name="name"
-          placeholder="Plant name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
-        <input
-          type="text"
-          name="image"
-          placeholder="Image URL"
-          value={image}
-          onChange={(e) => setImage(e.target.value)}
-        />
-        <input
-          type="number"
-          name="price"
-          step="0.01"
-          placeholder="Price"
-          value={price}
-          onChange={(e) => setPrice(e.target.value)}
-        />
+      <form>
+        <input type="text" name="name" placeholder="Plant name" />
+        <input type="text" name="image" placeholder="Image URL" />
+        <input type="number" name="price" step="0.01" placeholder="Price" />
         <button type="submit">Add Plant</button>
       </form>
     </div>
